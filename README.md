@@ -28,7 +28,7 @@ flowchart LR
 
 [이관 스크립트](scripts/migrate-firestore-to-mysql.mts) · [백업 스크립트](scripts/backup-mysql.sh)
 
-## 🔄 주요 데이터 흐름
+## 주요 데이터 흐름
 
 ```mermaid
 flowchart LR
