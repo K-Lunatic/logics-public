@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 900 240">
+  <title id="title">Logics architecture</title>
+  <desc id="desc">Browser connects to the Next.js web app, which connects to MySQL and its Docker data volume.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#bfdbfe"/>
+    </marker>
+  </defs>
+  <rect width="900" height="240" rx="22" fill="url(#bg)"/>
+  <text x="450" y="38" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Logics · Raspberry Pi Architecture</text>
+  <g font-family="Arial, sans-serif" fill="#fff" text-anchor="middle" font-size="16">
+    <rect x="55" y="92" width="160" height="66" rx="13" fill="#1d4ed8"/><text x="135" y="131">브라우저</text>
+    <rect x="280" y="92" width="190" height="66" rx="13" fill="#2563eb"/><text x="375" y="131">Next.js 웹 앱</text>
+    <rect x="535" y="92" width="140" height="66" rx="13" fill="#0891b2"/><text x="605" y="131">MySQL</text>
+    <rect x="730" y="92" width="120" height="66" rx="13" fill="#0f766e"/><text x="790" y="131">Docker 볼륨</text>
+  </g>
+  <g stroke="#bfdbfe" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M215 125 H275"/><path d="M470 125 H530"/><path d="M675 125 H725"/>
+  </g>
+</svg>
