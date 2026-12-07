@@ -28,6 +28,20 @@ flowchart LR
 
 [이관 스크립트](scripts/migrate-firestore-to-mysql.mts) · [백업 스크립트](scripts/backup-mysql.sh)
 
+## 🔄 주요 데이터 흐름
+
+```mermaid
+flowchart LR
+    User["웹 화면 또는 채팅 요청"] --> Plan["AI 실행 계획 생성"]
+    Plan --> Count["요청 건수·입력 검증"]
+    Count -->|통과| Action["도구 호출"]
+    Count -->|불일치| Stop["실행 중단"]
+    Action --> Store["MySQL 저장"]
+    Store --> Result["실제 실행 결과 반환"]
+```
+
+이 구조를 통해 자연어 요청이 곧바로 데이터 변경으로 이어지지 않고, **계획 → 검증 → 실행 → 결과 확인** 단계를 거치도록 했습니다.
+
 ## AI가 데이터를 고칠 때
 
 채팅으로 "현미 5봉 추가해 줘"처럼 요청하면 AI가 도구를 호출해 실제 데이터를 바꿉니다. 잘못된 쓰기를 막으려고 순서를 정해 두었습니다.
