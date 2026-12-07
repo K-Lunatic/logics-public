@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1200 300">
+  <title id="title">Logics data change flow</title>
+  <desc id="desc">A web or chat request becomes an AI plan, passes validation, changes MySQL, and returns the actual result.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#164e63"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#67e8f9"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <g font-family="Arial, sans-serif" fill="#fff" text-anchor="middle">
+    <text x="600" y="42" font-size="24" font-weight="700">Logics · Data Flow</text>
+    <g font-size="16">
+      <rect x="35" y="105" width="175" height="74" rx="14" fill="#155e75"/>
+      <text x="122" y="136">웹·채팅 요청</text><text x="122" y="160" fill="#cffafe">자연어 입력</text>
+      <rect x="250" y="105" width="175" height="74" rx="14" fill="#0e7490"/>
+      <text x="337" y="136">AI 계획 생성</text><text x="337" y="160" fill="#cffafe">실행 순서</text>
+      <rect x="465" y="105" width="175" height="74" rx="14" fill="#0891b2"/>
+      <text x="552" y="136">입력 검증</text><text x="552" y="160" fill="#cffafe">건수·권한</text>
+      <rect x="680" y="105" width="175" height="74" rx="14" fill="#0d9488"/>
+      <text x="767" y="136">도구 실행</text><text x="767" y="160" fill="#ccfbf1">안전한 변경</text>
+      <rect x="895" y="105" width="175" height="74" rx="14" fill="#047857"/>
+      <text x="982" y="136">MySQL 저장</text><text x="982" y="160" fill="#d1fae5">결과 반환</text>
+    </g>
+  </g>
+  <g stroke="#67e8f9" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M210 142 H245"/><path d="M425 142 H460"/><path d="M640 142 H675"/><path d="M855 142 H890"/>
+  </g>
+</svg>
