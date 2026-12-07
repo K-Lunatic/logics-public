@@ -6,12 +6,7 @@
 
 ## 라즈베리파이에서 실행하는 구성
 
-```mermaid
-flowchart LR
-    Browser["브라우저"] --> Web["Next.js 웹 앱"]
-    Web --> MySQL["MySQL"]
-    MySQL --> Volume["Docker 데이터 볼륨"]
-```
+![Logics architecture](docs/logics-architecture.svg)
 
 웹과 MySQL은 Docker Compose에서 별도 서비스로 실행됩니다. 웹은 Docker 내부 네트워크로 MySQL에 연결합니다. 호스트에서 노출하는 MySQL 포트는 루프백에 바인딩됩니다. 2026년 11월 16일 개인 라즈베리파이에서 웹 HTTP 200과 두 서비스의 정상 상태를 확인했습니다.
 
