@@ -30,15 +30,7 @@ flowchart LR
 
 ## 주요 데이터 흐름
 
-```mermaid
-flowchart LR
-    User["웹 화면 또는 채팅 요청"] --> Plan["AI 실행 계획 생성"]
-    Plan --> Count["요청 건수·입력 검증"]
-    Count -->|통과| Action["도구 호출"]
-    Count -->|불일치| Stop["실행 중단"]
-    Action --> Store["MySQL 저장"]
-    Store --> Result["실제 실행 결과 반환"]
-```
+![Logics data flow](docs/logics-data-flow.svg)
 
 이 구조를 통해 자연어 요청이 곧바로 데이터 변경으로 이어지지 않고, **계획 → 검증 → 실행 → 결과 확인** 단계를 거치도록 했습니다.
 
