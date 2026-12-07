@@ -2,6 +2,8 @@
 
 일정·식단·물품 등 흩어진 기록을 한곳에 모으고, 웹 화면이나 채팅에서 조회하거나 수정하는 개인 도구입니다.
 
+**기술:** TypeScript · Next.js · React · NextAuth · MySQL · Docker Compose · pnpm workspace · Vercel AI SDK
+
 ## 라즈베리파이에서 실행하는 구성
 
 ```mermaid
@@ -25,6 +27,16 @@ flowchart LR
 - **백업:** `mysqldump`로 날짜별 압축 백업을 만들고, 복구 절차를 [설치 문서](docs/raspberry-pi-mysql.md)에 적어 두었습니다.
 
 [이관 스크립트](scripts/migrate-firestore-to-mysql.mts) · [백업 스크립트](scripts/backup-mysql.sh)
+
+## AI가 데이터를 고칠 때
+
+채팅으로 "현미 5봉 추가해 줘"처럼 요청하면 AI가 도구를 호출해 실제 데이터를 바꿉니다. 잘못된 쓰기를 막으려고 순서를 정해 두었습니다.
+
+1. AI는 먼저 실행 계획 전체를 세웁니다. 계획이 끝나기 전에는 어떤 쓰기 도구도 실행하지 않습니다.
+2. 요청에 "5건"처럼 개수가 있으면 계획의 건수를 코드로 확인합니다. 모자라면 다시 계획하고, 그래도 모자라면 실행하지 않고 버립니다.
+3. 계획을 순서대로 실행하고, 답변은 실제 실행 결과만 근거로 만듭니다.
+
+자세한 규칙은 [코드 구성](ARCHITECTURE.md)에 있습니다.
 
 ## 예제로 이해하기
 
